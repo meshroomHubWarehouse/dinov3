@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from typing import List, Tuple
 
-from setuptools import setup, find_packages
+from setuptools import setup, find_namespace_packages
 
 
 NAME = "dinov3"
@@ -61,7 +61,8 @@ setup(
     author=AUTHOR,
     python_requires=REQUIRES_PYTHON,
     url=URL,
-    packages=find_packages(),
+    # Namespace packages: several folders (e.g. dinov3/hub) have no __init__.py.
+    packages=find_namespace_packages(include=["dinov3", "dinov3.*"]),
     package_data={
         "": ["*.yaml"],
     },
